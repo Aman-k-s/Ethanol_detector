@@ -13,13 +13,20 @@ import plotly.express as px
 import plotly.io as pio
 import streamlit as st
 
+from sklearn.ensemble import ExtraTreesClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import LabelEncoder
+
 from src.config import (
+    BLEND_CLASSES,
     METADATA_PATH,
     MODEL_PATH,
     OBSERVED_RANGES,
+    RANDOM_STATE,
+    TARGET_COL,
     UI_INPUT_FEATURES,
 )
-from src.preprocessing import validate_sensor_inputs
+from src.preprocessing import build_preprocessor, load_clean_dataset, validate_sensor_inputs
 
 pio.templates.default = "plotly_white"
 
@@ -126,11 +133,34 @@ def apply_presentation_theme():
 
 @st.cache_resource
 def load_model_and_metadata():
-    """Load trained prediction pipeline and class metadata."""
-    model = joblib.load(MODEL_PATH)
+    """Load trained prediction pipeline, rebuilding from dataset if pickle version differs across Python/sklearn."""
     with open(METADATA_PATH, "r", encoding="utf-8") as f:
         metadata = json.load(f)
-    return model, metadata
+
+    try:
+        model = joblib.load(MODEL_PATH)
+        return model, metadata
+    except (AttributeError, ImportError, ModuleNotFoundError, TypeError, ValueError):
+        clean_df = load_clean_dataset()
+        X = clean_df[UI_INPUT_FEATURES].copy()
+        le = LabelEncoder()
+        le.fit(BLEND_CLASSES)
+        y_enc = le.transform(clean_df[TARGET_COL].astype(str))
+
+        params = metadata.get("selected_model_best_params", {})
+        use_eng = bool(metadata.get("engineered_features_enabled", True))
+        model = Pipeline([
+            ("prep", build_preprocessor(scale_features=False, use_engineered=use_eng)),
+            ("clf", ExtraTreesClassifier(
+                n_estimators=int(params.get("clf__n_estimators", 100)),
+                max_depth=params.get("clf__max_depth", 15),
+                min_samples_leaf=int(params.get("clf__min_samples_leaf", 1)),
+                random_state=RANDOM_STATE,
+                n_jobs=1,
+            )),
+        ])
+        model.fit(X, y_enc)
+        return model, metadata
 
 
 def main():
