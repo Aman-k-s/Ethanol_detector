@@ -1,0 +1,6 @@
+Model,Test_MAE_Pct,Test_MSE,Test_RMSE_Pct,Test_R2,Test_MAE_Experimental_Only,Test_MAE_Synthetic_Only
+Random Forest Regressor,4.717,32.324,5.685,0.1182,7.385,4.649
+CatBoost Regressor,4.975,33.942,5.826,0.0741,7.901,4.9
+XGBoost Regressor,4.952,34.422,5.867,0.061,7.987,4.875
+Gradient Boosting Regressor,4.953,34.501,5.874,0.0588,8.001,4.875
+Linear Regression,5.264,36.657,6.054,0.0,8.117,5.191

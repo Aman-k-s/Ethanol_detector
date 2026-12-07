@@ -1,0 +1,61 @@
+{
+  "selected_model": "Extra Trees",
+  "active_features": [
+    "MQ3_Normalized_Response_Index",
+    "Apparent_pH_Simulated",
+    "MQ3_x_pH",
+    "MQ3_div_pH",
+    "MQ3_Squared",
+    "pH_Squared"
+  ],
+  "random_forest_impurity_importance": {
+    "MQ3_Normalized_Response_Index": 0.1471,
+    "Apparent_pH_Simulated": 0.16052,
+    "MQ3_x_pH": 0.20302,
+    "MQ3_div_pH": 0.18542,
+    "MQ3_Squared": 0.14063,
+    "pH_Squared": 0.16331
+  },
+  "selected_model_builtin_importance": {
+    "MQ3_Normalized_Response_Index": 0.15876,
+    "Apparent_pH_Simulated": 0.16754,
+    "MQ3_x_pH": 0.17445,
+    "MQ3_div_pH": 0.1734,
+    "MQ3_Squared": 0.15813,
+    "pH_Squared": 0.16773
+  },
+  "permutation_importance_test_f1_macro": {
+    "Apparent_pH_Simulated": {
+      "mean": 0.39116,
+      "std": 0.02129
+    },
+    "MQ3_Normalized_Response_Index": {
+      "mean": 0.42374,
+      "std": 0.01511
+    },
+    "Relative_Humidity_Percentage": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "Temperature_C": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "shap_method": "TreeExplainer",
+  "shap_mean_abs_importance": {
+    "MQ3_Normalized_Response_Index": 0.01267,
+    "Apparent_pH_Simulated": 0.01318,
+    "MQ3_x_pH": 0.01411,
+    "MQ3_div_pH": 0.01272,
+    "MQ3_Squared": 0.01291,
+    "pH_Squared": 0.01347
+  },
+  "interpretation_answers": {
+    "is_ph_important": "Yes \u2014 Apparent_pH_Simulated contributes meaningfully (permutation Macro-F1 drop = 0.3912, eta^2 = 0.0640), though class distributions overlap heavily.",
+    "is_mq3_strongest_predictor": "Yes \u2014 strongest predictor by permutation importance is MQ3_Normalized_Response_Index (MQ-3 perm drop = 0.4237, pH perm drop = 0.3912; eta^2 MQ-3 = 0.0883 vs pH = 0.0640).",
+    "does_temperature_influence_prediction": "Not in this dataset \u2014 Temperature_C is constant at 25\u00b0C across all 1,000 rows (zero variance; permutation importance = 0.0).",
+    "does_humidity_influence_sensor_readings": "Cannot be observed in this dataset \u2014 Relative_Humidity_Percentage is constant at 50% across all 1,000 rows (zero variance; permutation importance = 0.0).",
+    "best_separating_combination": "Using both MQ3_Normalized_Response_Index and Apparent_pH_Simulated jointly with non-linear tree ensembles provides the strongest separation (correlations are non-monotonic; neither sensor alone separates the 21 blends)."
+  }
+}

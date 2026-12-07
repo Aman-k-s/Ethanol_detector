@@ -1,0 +1,193 @@
+{
+  "dataset_path": "dataset\\experimental_data.csv",
+  "raw_shape": [
+    1000,
+    14
+  ],
+  "clean_shape": [
+    999,
+    14
+  ],
+  "columns": [
+    "Record_ID",
+    "Blend_Label",
+    "Reference_Ethanol_Percentage",
+    "Preparation_Batch_ID",
+    "Repeat_Number",
+    "Temperature_C",
+    "Relative_Humidity_Percentage",
+    "MQ3_Normalized_Response_Index",
+    "Apparent_pH_Simulated",
+    "Data_Type",
+    "Included_In_Statistics",
+    "Notes",
+    "Unnamed: 12",
+    "Legend"
+  ],
+  "dtypes": {
+    "Record_ID": "object",
+    "Blend_Label": "object",
+    "Reference_Ethanol_Percentage": "int64",
+    "Preparation_Batch_ID": "object",
+    "Repeat_Number": "int64",
+    "Temperature_C": "int64",
+    "Relative_Humidity_Percentage": "int64",
+    "MQ3_Normalized_Response_Index": "float64",
+    "Apparent_pH_Simulated": "float64",
+    "Data_Type": "object",
+    "Included_In_Statistics": "object",
+    "Notes": "object",
+    "Unnamed: 12": "float64",
+    "Legend": "object"
+  },
+  "missing_values_raw": {
+    "Record_ID": 0,
+    "Blend_Label": 0,
+    "Reference_Ethanol_Percentage": 0,
+    "Preparation_Batch_ID": 0,
+    "Repeat_Number": 0,
+    "Temperature_C": 0,
+    "Relative_Humidity_Percentage": 0,
+    "MQ3_Normalized_Response_Index": 0,
+    "Apparent_pH_Simulated": 0,
+    "Data_Type": 0,
+    "Included_In_Statistics": 0,
+    "Notes": 22,
+    "Unnamed: 12": 1000,
+    "Legend": 997
+  },
+  "missing_values_clean_features": {
+    "MQ3_Normalized_Response_Index": 0,
+    "Apparent_pH_Simulated": 0,
+    "Temperature_C": 0,
+    "Relative_Humidity_Percentage": 0
+  },
+  "exact_duplicate_rows": 0,
+  "sensor_value_duplicates_within_blend": [
+    {
+      "Record_ID": "SIM-06",
+      "Blend_Label": "E5",
+      "MQ3_Normalized_Response_Index": 0.178,
+      "Apparent_pH_Simulated": 7.15,
+      "Data_Type": "Experimental"
+    },
+    {
+      "Record_ID": "SIM-07",
+      "Blend_Label": "E5",
+      "MQ3_Normalized_Response_Index": 0.178,
+      "Apparent_pH_Simulated": 7.15,
+      "Data_Type": "Experimental"
+    }
+  ],
+  "excluded_outliers": [
+    {
+      "Record_ID": "SIM-01",
+      "Blend_Label": "E0",
+      "MQ3_Normalized_Response_Index": 27.6,
+      "Apparent_pH_Simulated": 0.0688,
+      "Notes": "Outlier: MQ3 27.6 and pH 0.0688 far outside all other readings (possible entry/column-swap error). Kept unchanged; excluded from model fitting."
+    }
+  ],
+  "data_type_counts": {
+    "Synthetic": 975,
+    "Experimental": 25
+  },
+  "class_distribution_raw": {
+    "E0": 48,
+    "E1": 47,
+    "E2": 48,
+    "E3": 48,
+    "E4": 47,
+    "E5": 48,
+    "E6": 47,
+    "E7": 48,
+    "E8": 48,
+    "E9": 47,
+    "E10": 48,
+    "E11": 47,
+    "E12": 48,
+    "E13": 48,
+    "E14": 47,
+    "E15": 48,
+    "E16": 47,
+    "E17": 48,
+    "E18": 48,
+    "E19": 47,
+    "E20": 48
+  },
+  "class_distribution_clean": {
+    "E0": 47,
+    "E1": 47,
+    "E2": 48,
+    "E3": 48,
+    "E4": 47,
+    "E5": 48,
+    "E6": 47,
+    "E7": 48,
+    "E8": 48,
+    "E9": 47,
+    "E10": 48,
+    "E11": 47,
+    "E12": 48,
+    "E13": 48,
+    "E14": 47,
+    "E15": 48,
+    "E16": 47,
+    "E17": 48,
+    "E18": 48,
+    "E19": 47,
+    "E20": 48
+  },
+  "constant_features": {
+    "Temperature_C": 25.0,
+    "Relative_Humidity_Percentage": 50.0
+  },
+  "pearson_correlation": {
+    "Reference_Ethanol_Percentage": {
+      "Reference_Ethanol_Percentage": 1.0,
+      "MQ3_Normalized_Response_Index": -0.00764,
+      "Apparent_pH_Simulated": -0.02171
+    },
+    "MQ3_Normalized_Response_Index": {
+      "Reference_Ethanol_Percentage": -0.00764,
+      "MQ3_Normalized_Response_Index": 1.0,
+      "Apparent_pH_Simulated": 0.19461
+    },
+    "Apparent_pH_Simulated": {
+      "Reference_Ethanol_Percentage": -0.02171,
+      "MQ3_Normalized_Response_Index": 0.19461,
+      "Apparent_pH_Simulated": 1.0
+    }
+  },
+  "spearman_correlation": {
+    "Reference_Ethanol_Percentage": {
+      "Reference_Ethanol_Percentage": 1.0,
+      "MQ3_Normalized_Response_Index": -0.00673,
+      "Apparent_pH_Simulated": -0.02201
+    },
+    "MQ3_Normalized_Response_Index": {
+      "Reference_Ethanol_Percentage": -0.00673,
+      "MQ3_Normalized_Response_Index": 1.0,
+      "Apparent_pH_Simulated": 0.21414
+    },
+    "Apparent_pH_Simulated": {
+      "Reference_Ethanol_Percentage": -0.02201,
+      "MQ3_Normalized_Response_Index": 0.21414,
+      "Apparent_pH_Simulated": 1.0
+    }
+  },
+  "variance_explained_eta_squared_across_21_blends": {
+    "MQ3_Normalized_Response_Index": 0.08827,
+    "Apparent_pH_Simulated": 0.06401
+  },
+  "generated_graphs": [
+    "01_class_distribution.png",
+    "02_sensor_histograms_kde.png",
+    "03_sensor_boxplots_by_blend.png",
+    "04_sensor_violin_anchor_blends.png",
+    "05_sensor_scatter_2d.png",
+    "06_correlation_matrices.png",
+    "07_sensor_mean_trends_by_blend.png",
+    "08_outlier_inspection.png"
+  ]
+}

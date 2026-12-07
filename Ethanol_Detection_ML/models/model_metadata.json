@@ -1,0 +1,97 @@
+{
+  "project_title": "Design and Development of an Ethanol Concentration Detection Device and Study of E20 Fuel Performance",
+  "dataset_source": "Expanded_Dataset (Ethanol_Blend_Dataset_E0-E20_1000_Rows.xlsx)",
+  "total_raw_rows": 1000,
+  "clean_training_rows": 999,
+  "excluded_rows": [
+    "SIM-01 (Included_In_Statistics == 'No', MQ3=27.6, pH=0.0688)"
+  ],
+  "train_size": 799,
+  "test_size": 200,
+  "classes": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20"
+  ],
+  "n_classes": 21,
+  "ui_input_features": [
+    "Apparent_pH_Simulated",
+    "MQ3_Normalized_Response_Index",
+    "Relative_Humidity_Percentage",
+    "Temperature_C"
+  ],
+  "varying_features_used": [
+    "MQ3_Normalized_Response_Index",
+    "Apparent_pH_Simulated"
+  ],
+  "constant_features_dropped": {
+    "Temperature_C": 25.0,
+    "Relative_Humidity_Percentage": 50.0
+  },
+  "engineered_features_enabled": true,
+  "feature_engineering_cv_check": {
+    "Raw_2_Sensors": 0.2556,
+    "Engineered_6_Features": 0.2841
+  },
+  "observed_ranges": {
+    "MQ3_Normalized_Response_Index": {
+      "min": 0.063,
+      "max": 0.278,
+      "unit": "Normalized Index (unitless)"
+    },
+    "Apparent_pH_Simulated": {
+      "min": 5.54,
+      "max": 8.5,
+      "unit": "pH (simulated/apparent)"
+    },
+    "Temperature_C": {
+      "min": 25.0,
+      "max": 25.0,
+      "unit": "\u00b0C (constant in dataset)"
+    },
+    "Relative_Humidity_Percentage": {
+      "min": 50.0,
+      "max": 50.0,
+      "unit": "% (constant in dataset)"
+    }
+  },
+  "selected_model": "Extra Trees",
+  "selected_model_best_params": {
+    "clf__n_estimators": 100,
+    "clf__min_samples_leaf": 1,
+    "clf__max_depth": 15
+  },
+  "selected_model_cv_macro_f1": 0.4213,
+  "selected_model_test_metrics": {
+    "Accuracy": 0.475,
+    "Balanced_Accuracy": 0.4751,
+    "Precision_Macro": 0.4875,
+    "Recall_Macro": 0.4751,
+    "Macro_F1": 0.4702,
+    "Weighted_F1": 0.4712,
+    "Top3_Accuracy": 0.675,
+    "Within_2Pct_Accuracy": 0.635,
+    "MAE_Ethanol_Pct": 3.58,
+    "ROC_AUC_OvR": 0.8389,
+    "Log_Loss": 4.1754
+  },
+  "deployment_fit_note": "Model hyperparameters selected via 5-fold Stratified CV on 80% train split and evaluated on held-out 20% test split; final best_model.pkl is refitted on all 999 clean rows with identical preprocessing and hyperparameters."
+}
